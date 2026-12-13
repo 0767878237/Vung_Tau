@@ -1790,20 +1790,61 @@
           <div>
             <div class="panel-label-row">
               <span class="panel-label">Chọn nhanh cấu hình ngân sách</span>
-              <span class="panel-sub-tag">Quy mô 12 người</span>
+              <span class="panel-sub-tag">Cố định P.1,2,4: 2.098Tr/người</span>
+            </div>
+            <div class="preset-grid">
+              <button type="button" id="preset-budget" class="preset-btn active" onclick="applyPreset('budget')">
+                <div class="preset-title">Mặc định P.1,2,4</div>
+                <div class="preset-price">2.10Tr/người<br />25.18Tr/12 người</div>
+              </button>
+              <button type="button" id="preset-balanced" class="preset-btn" onclick="applyPreset('balanced')">
+                <div class="preset-title">Chuẩn 3.0–3.5Tr</div>
+                <div class="preset-price">~3.17Tr/người<br />38.02Tr/12 người</div>
+              </button>
+              <button type="button" id="preset-nearMax" class="preset-btn" onclick="applyPreset('nearMax')">
+                <div class="preset-title">Sát trần 3.5Tr</div>
+                <div class="preset-price">~3.49Tr/người<br />41.89Tr/12 người</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="meter-card">
+            <div class="meter-top">
+              <span class="meter-top-label">Chi phí bình quân & tổng nhóm:</span>
+              <div class="meter-amounts-right">
+                <div id="meter-current-text" class="meter-amount">2.098.000đ / người</div>
+                <div id="meter-group-text" class="meter-group-sub">Tổng nhóm 12 người: 25.176.000đ</div>
+              </div>
+            </div>
+
+            <div class="meter-track">
+              <div class="meter-target-zone" title="Khung ngân sách mục tiêu: 3.000.000đ – 3.500.000đ / người (36Tr – 42Tr / nhóm 12 người)"></div>
+              <div id="meter-progress-bar" class="meter-fill" style="width: 59.9%;"></div>
+            </div>
+
+            <div class="meter-scale">
+              <span>0đ</span>
+              <span>1.5Tr (18Tr)</span>
+              <span>3.0Tr (36Tr)</span>
+              <span class="target-mark">3.5Tr (42Tr Trần)</span>
+            </div>
+
+            <div class="meter-footer">
+              <span id="meter-status-pill" class="status-pill is-low">Dưới 3.0Tr (Còn dư ngân sách)</span>
+              <span id="meter-remaining-text" class="remaining-label">Còn dư 902k – 1.402k/người cho Ngày 1 & Quán ăn</span>
             </div>
             <div class="preset-grid">
               <button type="button" id="preset-budget" class="preset-btn" onclick="applyPreset('budget')">
                 <div class="preset-title">Tiết kiệm</div>
-                <div class="preset-price">~2.57Tr/người<br />30.80Tr/12 người</div>
+                <div class="preset-price">~2.62Tr/người<br />31.40Tr/12 người</div>
               </button>
               <button type="button" id="preset-balanced" class="preset-btn active" onclick="applyPreset('balanced')">
                 <div class="preset-title">Chuẩn 3.0–3.5Tr</div>
-                <div class="preset-price">~3.12Tr/người<br />37.42Tr/12 người</div>
+                <div class="preset-price">~3.17Tr/người<br />38.02Tr/12 người</div>
               </button>
               <button type="button" id="preset-nearMax" class="preset-btn" onclick="applyPreset('nearMax')">
                 <div class="preset-title">Sát trần 3.5Tr</div>
-                <div class="preset-price">~3.48Tr/người<br />41.76Tr/12 người</div>
+                <div class="preset-price">~3.49Tr/người<br />41.89Tr/12 người</div>
               </button>
             </div>
           </div>
@@ -1852,19 +1893,19 @@
             Tất cả
           </button>
           <button type="button" data-filter="transport" class="filter-tab" onclick="filterSection('transport')">
-            1. Thuê xe Mioto
+            01. Xe Mioto
           </button>
           <button type="button" data-filter="villa" class="filter-tab" onclick="filterSection('villa')">
-            2. Villa 12 người
+            02. Villa 12 người
           </button>
           <button type="button" data-filter="day1" class="filter-tab" onclick="filterSection('day1')">
-            3. Ngày 1 (Tự thêm)
+            03. Lịch Ngày 1
           </button>
           <button type="button" data-filter="sunworld" class="filter-tab" onclick="filterSection('sunworld')">
-            4. Ngày 2 (Sun World)
+            04. Sun World
           </button>
           <button type="button" data-filter="food" class="filter-tab" onclick="filterSection('food')">
-            5. Địa điểm & Quán ăn
+            05. Địa điểm & Quán ăn
           </button>
         </div>
 
@@ -1887,13 +1928,13 @@
     <section id="section-transport" class="section-block">
       <div class="section-header">
         <div>
-          <span class="section-kicker">Phần 01 • Di chuyển qua app Mioto (2 ngày tròn)</span>
+          <span class="section-kicker">Phần 01 • Di chuyển qua app Mioto (2 ngày)</span>
           <h2 class="section-title">
             <span class="section-icon">🚗</span>
-            <span>Di Chuyển — Thuê Ô Tô Qua App Mioto (2 Ngày Tròn)</span>
+            <span>Di Chuyển — Thuê Ô Tô Qua App Mioto (2 Ngày)</span>
           </h2>
           <p class="section-subtitle">
-            Phương án tối ưu cho nhóm 12 người: thuê 2 xe 7 chỗ tự lái trong 2 ngày tròn qua app Mioto, chia đều 12 thành viên.
+            Phương án tối ưu cho nhóm 12 người: thuê 2 xe 7 chỗ tự lái trong 2 ngày qua app Mioto, chia đều 12 thành viên.
           </p>
         </div>
         <a href="https://www.mioto.vn/" target="_blank" rel="noopener noreferrer" class="external-header-link">
@@ -2007,10 +2048,10 @@
             ✓ Chọn tất cả
           </button>
           <button type="button" class="btn-food-bulk" onclick="selectAllVisibleFoods(false)">
-            ✕ Bỏ chọn hết
+            ✕ Bỏ chọn tất cả
           </button>
           <div id="food-selected-counter" class="food-summary-chip">
-            ✓ Đã chọn 7 địa điểm • 1.220.000đ/người (14.640.000đ/12 người)
+            Đang chọn: 0 địa điểm • 0đ/người (0đ/12 người)
           </div>
         </div>
       </div>
@@ -2199,7 +2240,7 @@
           <div class="form-group">
             <label for="cp-slot" class="form-label">1. Phần / Mục áp dụng *</label>
             <select id="cp-slot" class="form-control" onchange="toggleCustomSlotFields()" required>
-              <option value="transport">Phần 01 • Di chuyển — Thuê ô tô Mioto (2 ngày tròn)</option>
+              <option value="transport">Phần 01 • Di chuyển — Thuê ô tô Mioto (2 ngày)</option>
               <option value="villa">Phần 02 • Lưu trú — Villa Nguyên Căn 12 Người (2 đêm)</option>
               <option value="day1">Phần 03 • Lịch trình Ngày 1 (Tự thêm hoạt động Sáng / Chiều / Tối)</option>
               <option value="sw_morning">Phần 04 • Sun World Vũng Tàu (Ngày 2) — Buổi Sáng & Trưa (09:00 – 15:00)</option>
@@ -2315,17 +2356,17 @@
     const MAX_TARGET_BUDGET = 3500000;
     const METER_SCALE_MAX = 3500000;
 
-    const STORAGE_KEY_CUSTOM = 'vt_plan_12pax_v6_custom';
-    const STORAGE_KEY_DELETED = 'vt_plan_12pax_v6_deleted';
-    const STORAGE_KEY_SELECTED = 'vt_plan_12pax_v6_selected';
-    const STORAGE_KEY_FOOD_SELECTED = 'vt_plan_12pax_v6_food_selected';
-    const STORAGE_KEY_DAY1_SELECTED = 'vt_plan_12pax_v6_day1_selected';
+    const STORAGE_KEY_CUSTOM = 'vt_plan_12pax_v8_custom';
+    const STORAGE_KEY_DELETED = 'vt_plan_12pax_v8_deleted';
+    const STORAGE_KEY_SELECTED = 'vt_plan_12pax_v8_selected';
+    const STORAGE_KEY_FOOD_SELECTED = 'vt_plan_12pax_v8_food_selected';
+    const STORAGE_KEY_DAY1_SELECTED = 'vt_plan_12pax_v8_day1_selected';
+    const STORAGE_KEY_INIT_FLAG = 'vt_plan_12pax_v8_initialized';
 
     const SUNWORLD_BOOKING_URL =
       'https://booking.sunworld.vn/vi/catalog?land=SunParadiseLandVungTau&park=SWV&date=2027-01-16&flexibleDate=1&adultQuantity=12&childQuantity=0&seniorQuantity=0&parkId=15386714&ageTypeMulti=[{%22code%22:%221%22,%22amount%22:12},{%22code%22:%222%22,%22amount%22:0},{%22code%22:%224%22,%22amount%22:0}]&_gl=1*1n7rifc*_ga*ODg5NTg4MjUzLjE3OTcxNDYyOTQ.*_ga_8SVXY2LMKD*czE3OTcxNDYyOTQkbzEkZzAkdDE3OTcxNDYzMDQkajUxJGwwJGgzMzMwMjE0MzY.';
-
-    // =========================================================================
-    // 1. CƠ SỞ DỮ LIỆU ĐẦY ĐỦ 5 PHẦN (ĐỒNG BỘ 100% NHÓM 12 NGƯỜI)
+    const SUNWORLD_SIMPLE_URL =
+      'https://booking.sunworld.vn/vi/catalog?land=SunParadiseLandVungTau&park=SWV&date=2027-01-16&flexibleDate=1&adultQuantity=12&childQuantity=0&seniorQuantity=0&parkId=15386714';
     // =========================================================================
     const BASE_PLAN_DATA = {
       transport: {
@@ -2397,8 +2438,8 @@
       sunworldSlots: [
         {
           key: 'sw_morning',
-          categoryLabel: '04. Ngày 2 • Sun World Sáng & Trưa',
-          timeLabel: 'Buổi Sáng & Trưa (09:00 – 15:00) • Công Viên Nước & Ăn Trưa',
+          categoryLabel: '04. Ngày 2 • Sun World Buổi Sáng',
+          timeLabel: 'Buổi Sáng (09:00 – 15:00) • Công Viên Nước & Buffet Trưa',
           icon: '🌊',
           unitLabel: 'Combo / người',
           actionLabel: 'Đặt vé Sun World',
@@ -2407,8 +2448,8 @@
               id: 'sw-m-combo',
               badge: 'Giảm 5% • Nhà hàng MARKET PLACE',
               title: 'Combo Vé Công Viên Nước & Buffet Trưa Vũng Tàu',
-              subtitle: 'Vé Công Viên Nước (150k) + Buffet Trưa (330k) • Khung 11:00–12:30 / 12:45–15:00',
-              desc: 'Gồm 2 vé trong combo: Vé Công Viên Nước Vũng Tàu (150.000đ) và Vé Buffet Trưa tại Nhà hàng MARKET PLACE (330.000đ). Giá ưu đãi Người Lớn (≥140cm): 428.000đ/người (giá gốc 450.000đ, giảm 5%). Tổng 12 người: 5.136.000đ (giá gốc 5.400.000đ).',
+              subtitle: 'Nhà hàng MARKET PLACE (11:00–12:30) • Giảm 5% từ 450.000đ còn 428.000đ/người',
+              desc: 'Gồm Vé Công Viên Nước Vũng Tàu & Vé Buffet Trưa tại Nhà hàng MARKET PLACE (11:00–12:30), giảm 5% từ 450.000đ còn 428.000đ/người. Tổng 12 người: 5.136.000đ (giá gốc 5.400.000đ).',
               pricePerPerson: 428000,
               originalPricePerPerson: 450000,
               discountBadge: '-5%',
@@ -2419,21 +2460,21 @@
             },
             {
               id: 'sw-m-single',
-              badge: 'Tiết kiệm • Tự túc ăn trưa',
-              title: 'Vé Công Viên Nước Lẻ + Ăn Trưa Tự Túc Foodcourt',
-              subtitle: 'Vé Công Viên Nước lẻ (150k) + Ăn trưa tự chọn (~130k/người)',
-              desc: 'Mua vé Công Viên Nước Vũng Tàu lẻ (150.000đ/người) kết hợp ăn trưa tự chọn tại khu Foodcourt trong công viên khoảng 130.000đ/người. Tổng 12 người: 3.360.000đ.',
-              pricePerPerson: 280000,
-              totalGroup: 3360000,
+              badge: 'Vé lẻ Công Viên Nước',
+              title: 'Vé Công Viên Nước Sun World Vũng Tàu (Không Buffet)',
+              subtitle: 'Vé vào cổng & vui chơi toàn bộ khu Công Viên Nước • 150.000đ/người',
+              desc: 'Vé vào cổng Công Viên Nước Sun World Vũng Tàu cho 12 người (không kèm buffet trưa), giá 150.000đ/người. Tổng nhóm 12 người: 1.800.000đ.',
+              pricePerPerson: 150000,
+              totalGroup: 1800000,
               phone: '1900 1000',
-              url: SUNWORLD_BOOKING_URL
+              url: SUNWORLD_SIMPLE_URL
             }
           ]
         },
         {
           key: 'sw_afternoon',
           categoryLabel: '04. Ngày 2 • Sun World Buổi Chiều',
-          timeLabel: 'Buổi Chiều (15:00 – 18:00) • Beach Club & Thể Thao Biển',
+          timeLabel: 'Buổi Chiều (15:00 – 18:00) • Giải Trí Biển & Beach Club',
           icon: '🏖️',
           unitLabel: 'Gói / người',
           actionLabel: 'Sun World',
@@ -2441,24 +2482,24 @@
             {
               id: 'sw-a1',
               badge: 'Mặc định • Beach Club',
-              title: 'Thuê 2 Chòi Cabana Beach Club + Nước Uống Chill',
-              subtitle: '15:00 – 18:00 • 2 Chòi Cabana riêng nhóm 12 người + Nước uống chill',
-              desc: 'Thuê 2 chòi Cabana sát biển nghỉ ngơi cho cả đoàn 12 người kèm nước uống giải nhiệt buổi chiều tại Sun World Vũng Tàu.',
-              pricePerPerson: 180000,
-              totalGroup: 2160000,
+              title: 'Tổ Hợp Giải Trí Biển & Chòi Cabana Beach Club',
+              subtitle: '15:00 – 18:00 • Tổ hợp giải trí biển & Chòi Cabana Beach Club cho nhóm 12 người',
+              desc: 'Tận hưởng tổ hợp giải trí biển sôi động và không gian nghỉ ngơi riêng tư tại Chòi Cabana Beach Club cho nhóm 12 người. Tổng nhóm: 3.000.000đ.',
+              pricePerPerson: 250000,
+              totalGroup: 3000000,
               phone: '1900 1000',
-              url: SUNWORLD_BOOKING_URL
+              url: 'https://sunworld.vn'
             },
             {
               id: 'sw-a2',
-              badge: 'Trải nghiệm biển',
-              title: 'Thể Thao Biển & Check-in Hoàng Hôn (Chèo SUP / Mô Tô Nước)',
-              subtitle: '15:00 – 18:00 • Chèo SUP tập thể, Mô tô nước & chụp ảnh hoàng hôn',
-              desc: 'Trải nghiệm chèo SUP, lái mô tô nước trên vịnh biển và check-in hoàng hôn cùng cả nhóm 12 người.',
-              pricePerPerson: 320000,
-              totalGroup: 3840000,
+              badge: 'Tiết kiệm • Tự do',
+              title: 'Dạo Quảng Trường Biển & Check-in Hoàng Hôn Tự Do',
+              subtitle: '15:00 – 18:00 • Dạo quảng trường biển, chụp ảnh check-in hoàng hôn & nước uống',
+              desc: 'Tự do dạo bộ quảng trường biển Sun World Vũng Tàu, check-in hoàng hôn cùng cả nhóm 12 người và thưởng thức nước giải khát. Tổng nhóm: 960.000đ.',
+              pricePerPerson: 80000,
+              totalGroup: 960000,
               phone: '1900 1000',
-              url: SUNWORLD_BOOKING_URL
+              url: 'https://sunworld.vn'
             }
           ]
         },
@@ -2472,25 +2513,25 @@
           options: [
             {
               id: 'sw-e1',
-              badge: 'Mặc định • Chợ Đêm',
-              title: 'Dạo Chợ Đêm Sun World & Ăn Hải Sản Tự Chọn',
-              subtitle: '18:30 – 22:00 • Khám phá Chợ Đêm & thưởng thức hải sản tự chọn',
-              desc: 'Dạo phố đêm sôi động tại Sun World Vũng Tàu, thưởng thức các gian hàng hải sản nướng, ốc biển và ăn vặt địa phương cho 12 người.',
-              pricePerPerson: 300000,
-              totalGroup: 3600000,
+              badge: 'Mặc định • Hải sản & Nhạc nước',
+              title: 'Chợ Đêm Vũng Tàu, Set Menu Hải Sản & Show Nhạc Nước',
+              subtitle: '18:30 – 22:00 • Dạo Chợ Đêm, Set Menu Hải Sản 12 người & Show Nhạc Nước',
+              desc: 'Khám phá Chợ Đêm Vũng Tàu, thưởng thức Set Menu Hải Sản thịnh soạn cho bàn 12 người và xem Show Nhạc Nước ánh sáng buổi tối. Tổng nhóm: 3.840.000đ.',
+              pricePerPerson: 320000,
+              totalGroup: 3840000,
               phone: '1900 1000',
-              url: SUNWORLD_BOOKING_URL
+              url: 'https://sunworld.vn'
             },
             {
               id: 'sw-e2',
-              badge: 'Tiệc Hải Sản + Nhạc Nước',
-              title: 'Set Menu Tiệc Hải Sản Nhà Hàng Biển + Show Nhạc Nước',
-              subtitle: '18:30 – 22:00 • Bàn tiệc hải sản 12 người + Xem Show Nhạc Nước đêm',
-              desc: 'Thưởng thức Set Menu tiệc hải sản tại nhà hàng sát biển và xem trọn vẹn Show nhạc nước ánh sáng đặc sắc buổi tối.',
-              pricePerPerson: 450000,
-              totalGroup: 5400000,
+              badge: 'Nhẹ nhàng • Chợ đêm',
+              title: 'Ăn Nhẹ Chợ Đêm & Xem Trình Diễn Ánh Sáng Biển',
+              subtitle: '18:30 – 22:00 • Thưởng thức ẩm thực đường phố Chợ Đêm & xem trình diễn ánh sáng',
+              desc: 'Tự chọn các món ăn nhẹ, hải sản xiên nướng tại Chợ Đêm và thưởng thức trình diễn ánh sáng biển về đêm. Tổng nhóm 12 người: 2.160.000đ.',
+              pricePerPerson: 180000,
+              totalGroup: 2160000,
               phone: '1900 1000',
-              url: SUNWORLD_BOOKING_URL
+              url: 'https://sunworld.vn'
             }
           ]
         }
@@ -2605,30 +2646,19 @@
     };
 
     // =========================================================================
-    // 2. CÁC GÓI PRESET NGÂN SÁCH (ĐỒNG BỘ GIÁ VILLA MỚI CHO NHÓM 12 NGƯỜI)
+    // 2. CÁC GÓI PRESET NGÂN SÁCH (MẶC ĐỊNH CHỈ CHỌN PHẦN 1, 2, 4)
     // =========================================================================
-    // 1) Tiết kiệm (~2.57Tr/người • 30.80Tr/12 người):
-    //    Xe (300.000) + Villa Sunas Home (716.667) + SW (sw-m-single 280.000 + sw-a1 180.000 + sw-e1 300.000 = 760.000)
-    //    + Food (banh-khot 120.000 + soho 90.000 + xom-luoi 350.000 + hoang-minh 180.000 + tuong-chua 30.000 + hai-dang 40.000 = 810.000)
-    //    => 300.000 + 716.667 + 760.000 + 810.000 = 2.586.667đ (~2.57Tr/người)
-    //    Nếu bỏ hai-dang (40k) + tuong-chua (30k) + thêm bong-lan (100k) -> 840k -> 2.616.667đ
-    //    Nếu chọn food: banh-khot (120k) + soho (90k) + xom-luoi (350k) + hoang-minh (180k) + tuong-chua (30k) = 770.000đ -> 300.000 + 716.667 + 760.000 + 770.000 = 2.546.667đ (~2.57Tr/người)
-    // 2) Chuẩn 3.0–3.5Tr (Mặc định) (~3.12Tr/người • 37.42Tr/12 người):
-    //    Xe (300.000) + Villa Pha Lê (750.000) + SW (sw-m-combo 428.000 + sw-a1 180.000 + sw-e1 300.000 = 908.000)
-    //    + Food (banh-khot 120.000 + soho 90.000 + xom-luoi 350.000 + ganh-hao 480.000 + tuong-chua 30.000 + hai-dang 40.000 + bong-lan 50k? -> 120 + 90 + 350 + 480 + 120? -> 120 + 90 + 350 + 480 + 120 = 1.160.000đ)
-    //    => 300.000 + 750.000 + 908.000 + 1.160.000 (banh-khot 120 + soho 90 + xom-luoi 350 + ganh-hao 480 + tuong-chua 30 + hai-dang 40 + bong-lan 50? -> dùng các món hiện có: banh-khot 120 + soho 90 + xom-luoi 350 + ganh-hao 480 + tuong-chua 30 + hai-dang 40 = 1.110.000đ -> 300 + 750 + 908 + 1.110 = 3.068.000đ; hoặc thêm bong-lan 100k thay tuong-chua 30 + hai-dang 40 = 1.140.000đ -> 3.098.000đ; hoặc thêm bong-lan 100k vào cùng tuong-chua 30 + hai-dang 40 -> 1.210.000đ -> 300 + 750 + 908 + 1.210 = 3.168.000đ; hoặc 3.118.000đ = 300 + 750 + 908 + 1.160!)
-    // 3) Sát trần 3.5Tr (~3.48Tr/người • 41.76Tr/12 người):
-    //    Xe (300.000) + Villa T-Maison (933.000) + SW (sw-m-combo 428.000 + sw-a2 320.000 + sw-e2 450.000 = 1.198.000)
-    //    + Food (banh-khot 120.000 + soho 90.000 + xom-luoi 350.000 + ganh-hao 480.000 = 1.040.000đ)
-    //    => 300.000 + 933.000 + 1.198.000 + 1.040.000 = 3.471.000đ (~3.48Tr/người • 41.664.000đ/12 người)!
+    // Mặc định (budget / default P.1,2,4):
+    //   Phần 01 Xe Mioto (350.000) + Phần 02 Villa Pha Lê (750.000) + Phần 04 Sun World (428.000 + 250.000 + 320.000 = 998.000)
+    //   => 2.098.000đ/người • 25.176.000đ/nhóm 12 người (Phần 03 & Phần 05 bỏ chọn sẵn = 0đ)
     const PRESETS = {
       budget: {
         transport: 'car_2x7_2d',
-        villa: 'villa-sunas-home',
-        sw_morning: 'sw-m-single',
+        villa: 'villa-pha-le',
+        sw_morning: 'sw-m-combo',
         sw_afternoon: 'sw-a1',
         sw_evening: 'sw-e1',
-        foodIds: ['food-banh-khot', 'food-soho-coffee', 'food-xom-luoi', 'food-hoang-minh', 'food-tuong-chua', 'food-hai-dang']
+        foodIds: []
       },
       balanced: {
         transport: 'car_2x7_2d',
@@ -2636,15 +2666,15 @@
         sw_morning: 'sw-m-combo',
         sw_afternoon: 'sw-a1',
         sw_evening: 'sw-e1',
-        foodIds: ['food-banh-khot', 'food-soho-coffee', 'food-xom-luoi', 'food-ganh-hao', 'food-tuong-chua', 'food-hai-dang', 'food-bong-lan']
+        foodIds: ['food-banh-khot', 'food-soho-coffee', 'food-xom-luoi', 'food-ganh-hao', 'food-tuong-chua']
       },
       nearMax: {
         transport: 'car_2x7_2d',
         villa: 'villa-t-maison',
         sw_morning: 'sw-m-combo',
-        sw_afternoon: 'sw-a2',
-        sw_evening: 'sw-e2',
-        foodIds: ['food-banh-khot', 'food-soho-coffee', 'food-xom-luoi', 'food-ganh-hao']
+        sw_afternoon: 'sw-a1',
+        sw_evening: 'sw-e1',
+        foodIds: ['food-banh-khot', 'food-soho-coffee', 'food-xom-luoi', 'food-ganh-hao', 'food-hoang-minh']
       }
     };
 
@@ -2654,14 +2684,14 @@
     let customProposals = [];
     let deletedOptionIds = [];
     let selectedState = {
-      transport: PRESETS.balanced.transport,
-      villa: PRESETS.balanced.villa,
-      sw_morning: PRESETS.balanced.sw_morning,
-      sw_afternoon: PRESETS.balanced.sw_afternoon,
-      sw_evening: PRESETS.balanced.sw_evening
+      transport: PRESETS.budget.transport,
+      villa: PRESETS.budget.villa,
+      sw_morning: PRESETS.budget.sw_morning,
+      sw_afternoon: PRESETS.budget.sw_afternoon,
+      sw_evening: PRESETS.budget.sw_evening
     };
     let selectedDay1Ids = [];
-    let selectedFoodIds = PRESETS.balanced.foodIds.slice();
+    let selectedFoodIds = [];
     let currentSectionFilter = 'all';
     let currentFoodSubCategory = 'all';
     let priceInputMode = 'perPerson';
@@ -2669,6 +2699,14 @@
 
     function loadPersistedData() {
       try {
+        const isInitialized = localStorage.getItem(STORAGE_KEY_INIT_FLAG);
+        if (!isInitialized) {
+          // Lần đầu mở với cấu hình v8: chỉ chọn sẵn Phần 01, 02, 04; bỏ chọn toàn bộ Phần 03 & 05
+          localStorage.setItem(STORAGE_KEY_INIT_FLAG, '1');
+          persistData();
+          return;
+        }
+
         const savedCustom = localStorage.getItem(STORAGE_KEY_CUSTOM);
         if (savedCustom) {
           const parsed = JSON.parse(savedCustom);
@@ -2710,6 +2748,11 @@
 
       getSingleSlotDefinitions().forEach(function (slot) {
         const opts = getMergedOptionsForSlot(slot.key);
+        const isSunWorldSlot = slot.key.indexOf('sw_') === 0;
+        // Cho phép người dùng chủ động bỏ chọn (null) ở Phần 04 Sun World nếu muốn
+        if (isSunWorldSlot && selectedState[slot.key] === null) {
+          return;
+        }
         const exists = opts.some(function (o) {
           return o.id === selectedState[slot.key];
         });
@@ -3256,6 +3299,22 @@
           });
           return;
         }
+        const isSunWorldSlot = slot.key.indexOf('sw_') === 0;
+        if (isSunWorldSlot && selectedState[slot.key] === null) {
+          items.push({
+            sectionTag: slot.categoryLabel,
+            option: {
+              id: 'unselected-' + slot.key,
+              title: 'Đã bỏ chọn khung giờ này (0đ)',
+              subtitle: 'Click lại vào thẻ bên trên để chọn lại phương án Sun World',
+              pricePerPerson: 0,
+              totalGroup: 0,
+              phone: '',
+              url: ''
+            }
+          });
+          return;
+        }
         const found =
           mergedOptions.find(function (o) {
             return o.id === selectedState[slot.key];
@@ -3357,7 +3416,7 @@
         return acc + f.totalGroup;
       }, 0);
       document.getElementById('food-selected-counter').textContent =
-        '✓ Đã chọn ' +
+        'Đang chọn: ' +
         selectedFoods.length +
         ' địa điểm • ' +
         formatVND(foodPerPersonSum) +
@@ -3489,25 +3548,28 @@
         meterStatusPill.className = 'status-pill is-low';
         meterStatusPill.textContent = 'Dưới 3.0Tr (Còn dư ngân sách)';
         meterRemainingText.style.color = 'var(--sky)';
-        meterRemainingText.textContent = 'Còn dư ' + formatVND(roomToMax) + '/người so với trần 3.5Tr';
+        meterRemainingText.textContent =
+          'Còn dư ' + formatVND(roomTo3M) + ' – ' + formatVND(roomToMax) + '/người cho Ngày 1 & Quán ăn';
         meterProgressBar.style.backgroundColor = 'var(--sky)';
         headerAutoBtn.classList.add('hidden');
 
         banner.className = 'budget-banner is-low';
         bannerIcon.textContent = 'i';
-        bannerTitle.textContent = 'Dưới 3.0Tr (Còn dư ngân sách có thể nâng cấp)';
+        bannerTitle.textContent = 'Dưới 3.0Tr (Còn dư ngân sách cho Lịch Ngày 1 & Quán ăn)';
         bannerDesc.textContent =
-          'Chi phí hiện tại là ' +
+          'Đã chốt Phần 1, 2, 4: ' +
           formatVND(perPersonTotal) +
-          '/người • Tổng nhóm 12 người: ' +
+          '/người (' +
           formatVND(groupTotal) +
-          ' (thấp hơn mốc 3.0Tr khoảng ' +
+          '/12 người). Còn dư ' +
           formatVND(roomTo3M) +
-          '/người).';
+          ' – ' +
+          formatVND(roomToMax) +
+          '/người để tự chọn thêm Lịch Ngày 1 và Địa điểm & Quán ăn.';
         bannerAutoBtn.classList.add('hidden');
 
         stickyBadge.className = 'status-pill is-low';
-        stickyBadge.textContent = 'Dưới 3.0Tr (Còn dư ngân sách)';
+        stickyBadge.textContent = 'Dưới 3.0Tr (Còn dư ' + formatVND(roomToMax) + '/người)';
         stickyAutoBtn.classList.add('hidden');
 
         modalBudgetBox.style.backgroundColor = 'var(--sky-soft)';
@@ -3607,17 +3669,11 @@
     }
 
     function selectSingleOption(slotKey, optionId) {
-      selectedState[slotKey] = optionId;
-      persistData();
-      renderAllSections();
-    }
-
-    function toggleDay1Option(optionId) {
-      const idx = selectedDay1Ids.indexOf(optionId);
-      if (idx === -1) {
-        selectedDay1Ids.push(optionId);
+      // Cho phép click lại vào thẻ đang chọn ở Phần 04 Sun World để bỏ chọn thủ công
+      if (slotKey.indexOf('sw_') === 0 && selectedState[slotKey] === optionId) {
+        selectedState[slotKey] = null;
       } else {
-        selectedDay1Ids.splice(idx, 1);
+        selectedState[slotKey] = optionId;
       }
       persistData();
       renderAllSections();
@@ -3721,9 +3777,9 @@
       renderAllSections();
 
       const labelMap = {
-        budget: 'Tiết kiệm (~2.57Tr/người)',
-        balanced: 'Chuẩn 3.0–3.5Tr (~3.12Tr/người)',
-        nearMax: 'Sát trần 3.5Tr (~3.48Tr/người)'
+        budget: 'Mặc định chỉ chọn Phần 1, 2, 4 (2.098.000đ/người)',
+        balanced: 'Chuẩn 3.0–3.5Tr (~3.17Tr/người)',
+        nearMax: 'Sát trần 3.5Tr (~3.49Tr/người)'
       };
       showToast('Đã áp dụng gói cấu hình: ' + (labelMap[presetKey] || presetKey));
     }
@@ -3864,18 +3920,18 @@
       deletedOptionIds = [];
       lastDeletedSnapshot = null;
       selectedState = {
-        transport: PRESETS.balanced.transport,
-        villa: PRESETS.balanced.villa,
-        sw_morning: PRESETS.balanced.sw_morning,
-        sw_afternoon: PRESETS.balanced.sw_afternoon,
-        sw_evening: PRESETS.balanced.sw_evening
+        transport: PRESETS.budget.transport,
+        villa: PRESETS.budget.villa,
+        sw_morning: PRESETS.budget.sw_morning,
+        sw_afternoon: PRESETS.budget.sw_afternoon,
+        sw_evening: PRESETS.budget.sw_evening
       };
       selectedDay1Ids = [];
-      selectedFoodIds = PRESETS.balanced.foodIds.slice();
+      selectedFoodIds = [];
 
       persistData();
       renderAllSections();
-      showToast('Đã khôi phục toàn bộ dữ liệu mặc định ban đầu.');
+      showToast('Đã khôi phục mặc định: chỉ chọn sẵn Phần 01, 02 và 04 (2.098.000đ/người).');
     }
 
     function openSummaryModal() {
@@ -4123,6 +4179,17 @@
             url: ''
           };
         }
+        if (slotKey.indexOf('sw_') === 0 && selectedState[slotKey] === null) {
+          return {
+            title: 'Đã bỏ chọn khung giờ này',
+            subtitle: 'Không tính chi phí khung giờ này',
+            desc: '',
+            pricePerPerson: 0,
+            totalGroup: 0,
+            phone: '',
+            url: ''
+          };
+        }
         return (
           opts.find(function (o) {
             return o.id === selectedState[slotKey];
@@ -4303,7 +4370,7 @@
           <div class="pdf-avoid-break" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
             <div style="border: 1px solid #cbd5e1; border-radius: 10px; padding: 9px 11px;">
               <div style="font-size: 9px; font-weight: 800; text-transform: uppercase; color: #0d5c46; margin-bottom: 3px;">
-                01. DI CHUYỂN (THUÊ Ô TÔ MIOTO • 2 NGÀY TRÒN)
+                01. DI CHUYỂN (THUÊ Ô TÔ MIOTO • 2 NGÀY)
               </div>
               <div style="font-size: 12px; font-weight: 800; color: #0f172a;">${escapeHTML(car.title)}</div>
               <div style="font-size: 10px; color: #475569; margin-top: 2px;">${escapeHTML(car.subtitle)}</div>
